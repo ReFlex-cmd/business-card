@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Фамилия;Имя;;;
+FN:Имя Фамилия
+TITLE:Директор
+TEL;TYPE=CELL,VOICE:+7 900 000-00-00
+EMAIL:info@example.com
+ORG:ООО «Компания»
+URL:https://ваш-домен.ru
+END:VCARD

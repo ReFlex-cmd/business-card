@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ИМЯ ФАМИЛИЯ — Директор | ООО «Компания»</title>
+  <meta name="description" content="Короткое УТП о директоре и компании: чем занимаетесь и чем полезны клиенту.">
+  <link rel="canonical" href="https://example.github.io/ваш-сайт/" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+
+  <!-- Favicon / OG -->
+  <link rel="icon" href="assets/img/favicon.ico>
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ИМЯ ФАМИЛИЯ — Директор | ООО «Компания»">
+  <meta property="og:description" content="Проекты, контакты, ссылка на каталог — всё в одной визитке.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta property="og:url" content="https://example.github.io/ваш-сайт/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- TODO: выберите нужные начертания -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        container: { center: true, padding: '1rem' },
+        extend: {
+          fontFamily: { sans: ['Inter','ui-sans-serif','system-ui','Segoe UI','Roboto','Arial'] },
+          colors: {
+            brand: { DEFAULT: '#0F172A', soft: '#334155' },   // TODO: брендовые цвета
+            accent: '#111827'
+          },
+          borderRadius: { xl: '1rem', '2xl': '1.25rem' }
+        }
+      }
+    }
+  </script>
+
+  <!-- Tailwind layers: базовые стили, компоненты, утилиты -->
+  <style type="text/tailwindcss">
+    @layer base {
+      :root { color-scheme: light dark; }
+      html, body { height: 100%; }
+      body { @apply bg-white text-neutral-900 antialiased; }
+      .dark body { @apply bg-neutral-950 text-neutral-100; }
+      a { @apply underline-offset-2 decoration-neutral-300 hover:decoration-neutral-500; }
+      .skip-link { @apply sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:px-3 focus:py-2 focus:bg-black focus:text-white rounded; }
+    }
+
+    @layer components {
+      .btn { @apply inline-flex items-center justify-center px-5 py-3 rounded-2xl font-medium transition; }
+      .btn-primary { @apply btn bg-black text-white hover:opacity-90; }
+      .btn-ghost { @apply btn border border-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-900; }
+      .chip { @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-sm; }
+      .card { @apply border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition bg-white dark:bg-neutral-900; }
+      .section { @apply container px-4 py-12; }
+      .title { @apply text-2xl md:text-3xl font-semibold; }
+      .muted { @apply text-neutral-600 dark:text-neutral-400; }
+      .nav-link { @apply hover:opacity-70 no-underline; }
+      .kbd { @apply inline-flex items-center rounded border px-2 py-0.5 text-xs font-mono; }
+    }
+
+    @layer utilities {
+      .text-balance { text-wrap: balance; }
+      .reveal-start { @apply opacity-0 translate-y-4; }
+      .reveal-in { @apply opacity-100 translate-y-0 transition duration-700; }
+    }
+  </style>
+
+  <!-- JSON-LD (обновите поля TODO) -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"ИМЯ ФАМИЛИЯ",
+    "jobTitle":"Директор",
+    "image":"https://example.com/assets/img/photo.webp",
+    "telephone":"+7-900-000-00-00",
+    "email":"info@example.com",
+    "sameAs": [
+      "https://t.me/username",
+      "https://wa.me/79000000000",
+      "https://www.linkedin.com/in/username"
+    ],
+    "worksFor": {
+      "@type":"Organization",
+      "name":"ООО «Компания»",
+      "url":"https://company.example.com"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <a href="#main" class="skip-link">Перейти к содержимому</a>
+
+  <!-- Top bar -->
+  <header class="sticky top-0 z-50 border-b border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/70 backdrop-blur">
+    <div class="container px-4 py-3 flex items-center justify-between">
+      <a href="#top" class="font-semibold no-underline">ИМЯ ФАМИЛИЯ</a>
+      <nav class="hidden md:flex gap-6 text-sm">
+        <a class="nav-link" href="#about">О директоре</a>
+        <a class="nav-link" href="#projects">Проекты</a>
+        <a class="nav-link" href="#company">О компании</a>
+        <a class="nav-link" href="#services">Каталог</a>
+        <a class="nav-link" href="#contacts">Контакты</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="theme" class="btn-ghost" aria-label="Переключить тему">🌓</button>
+        <a href="tel:+79000000000" class="hidden md:inline-flex btn-primary no-underline">Позвонить</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="section pb-8 md:pb-12">
+    <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div class="reveal-start">
+        <h1 class="text-3xl md:text-5xl font-bold leading-tight text-balance">ИМЯ ФАМИЛИЯ</h1>
+        <p class="mt-3 text-lg muted">
+          Директор в ООО «Компания». Экспертиза в <span class="font-semibold">[ваша ниша/направления]</span>.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="tel:+79000000000" class="btn-primary no-underline">Позвонить</a>
+          <a href="https://wa.me/79000000000" class="btn-ghost no-underline">WhatsApp</a>
+          <a href="https://t.me/username" class="btn-ghost no-underline">Telegram</a>
+          <a href="#services" class="btn-ghost no-underline">Каталог →</a>
+          <a href="contacts.vcf" download class="btn-ghost no-underline">Скачать контакт</a>
+        </div>
+
+        <!-- Быстрые факты -->
+        <ul class="mt-6 flex flex-wrap gap-2">
+          <li class="chip">🏆 20+ реализованных проектов</li>
+          <li class="chip">🤝 Партнёрства с [бренды]</li>
+          <li class="chip">📍 Город / онлайн</li>
+        </ul>
+      </div>
+
+      <div class="flex justify-center md:justify-end reveal-start">
+        <!-- TODO: замените на своё фото -->
+        <img src="assets/img/photo.webp" alt="ИМЯ ФАМИЛИЯ" class="w-56 h-56 md:w-72 md:h-72 rounded-2xl object-cover shadow-lg" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <main id="main">
+    <!-- О директоре -->
+    <section id="about" class="section border-t border-neutral-200 dark:border-neutral-800">
+      <h2 class="title">О директоре</h2>
+      <p class="mt-4 leading-relaxed muted">
+        2–4 предложения об опыте и сильных сторонах. Добавьте достижение с цифрой: «сократили сроки внедрения на 35%», «увеличили продажи на 22%» и т.п.
+      </p>
+      <div class="mt-6 grid md:grid-cols-3 gap-4">
+        <div class="card p-4 reveal-start">
+          <div class="text-sm muted">Экспертиза</div>
+          <div class="mt-1 font-medium">[направление 1], [направление 2]</div>
+        </div>
+        <div class="card p-4 reveal-start">
+          <div class="text-sm muted">Ключевой кейс</div>
+          <div class="mt-1 font-medium">Короткий результат с цифрой</div>
+        </div>
+        <div class="card p-4 reveal-start">
+          <div class="text-sm muted">Формат работы</div>
+          <div class="mt-1 font-medium">Офлайн/онлайн, регионы</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Проекты -->
+    <section id="projects" class="section border-t border-neutral-200 dark:border-neutral-800">
+      <div class="flex items-center justify-between">
+        <h2 class="title">Проекты</h2>
+        <a href="#contacts" class="text-sm underline">Нужен похожий проект?</a>
+      </div>
+
+      <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Карточка проекта 1 -->
+        <article class="card reveal-start">
+          <!-- TODO: замените картинки -->
+          <img src="assets/img/project-1.webp" alt="Название проекта" class="w-full h-40 object-cover" loading="lazy" decoding="async">
+          <div class="p-4">
+            <h3 class="font-semibold">Название проекта</h3>
+            <p class="mt-1 text-sm muted">Роль/задача. 1–2 предложения результата с цифрами.</p>
+            <a href="https://link-to-case.example.com" target="_blank" class="mt-3 inline-block text-sm underline">Подробнее</a>
+          </div>
+        </article>
+
+        <!-- Дублируйте под свои проекты -->
+        <article class="card reveal-start">
+          <img src="assets/img/project-2.webp" alt="Название проекта" class="w-full h-40 object-cover" loading="lazy" decoding="async">
+          <div class="p-4">
+            <h3 class="font-semibold">Название проекта</h3>
+            <p class="mt-1 text-sm muted">Короткое описание.</p>
+            <a href="#" class="mt-3 inline-block text-sm underline">Подробнее</a>
+          </div>
+        </article>
+
+        <article class="card reveal-start">
+          <img src="assets/img/project-3.webp" alt="Название проекта" class="w-full h-40 object-cover" loading="lazy" decoding="async">
+          <div class="p-4">
+            <h3 class="font-semibold">Название проекта</h3>
+            <p class="mt-1 text-sm muted">Короткое описание.</p>
+            <a href="#" class="mt-3 inline-block text-sm underline">Подробнее</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- О компании -->
+    <section id="company" class="section border-t border-neutral-200 dark:border-neutral-800">
+      <h2 class="title">О компании</h2>
+      <div class="mt-6 grid md:grid-cols-[1fr,2fr] gap-6 items-center">
+        <!-- TODO: замените логотип -->
+        <img src="assets/img/logo.webp" alt="Логотип компании" class="w-40 h-40 object-contain mx-auto md:mx-0" loading="lazy" decoding="async">
+        <p class="leading-relaxed muted">
+          2–4 предложения о деятельности компании: ключевые направления, география, примеры клиентов, отличия.
+        </p>
+      </div>
+    </section>
+
+    <!-- Что реализуем (каталог) -->
+    <section id="services" class="section border-t border-neutral-200 dark:border-neutral-800">
+      <h2 class="title">Что реализуем от компании</h2>
+      <ul class="mt-6 grid md:grid-cols-2 gap-4">
+        <li class="card p-4 reveal-start">• Услуга / Направление №1</li>
+        <li class="card p-4 reveal-start">• Услуга / Направление №2</li>
+        <li class="card p-4 reveal-start">• Услуга / Направление №3</li>
+        <li class="card p-4 reveal-start">• Услуга / Направление №4</li>
+      </ul>
+      <!-- TODO: замените ссылку на ваш каталог -->
+      <a href="https://catalog.example.com" target="_blank" class="mt-6 inline-block btn-primary no-underline">Перейти в каталог</a>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts" class="section border-t border-neutral-200 dark:border-neutral-800">
+      <h2 class="title">Контакты</h2>
+      <div class="mt-6 grid md:grid-cols-2 gap-6 items-start">
+        <div class="space-y-3 reveal-start">
+          <a href="tel:+79000000000" class="no-underline">📞 +7 (900) 000-00-00</a>
+          <a href="mailto:info@example.com" class="block no-underline">✉️ info@example.com</a>
+          <div class="flex gap-3 pt-1">
+            <a href="https://t.me/username" class="underline">Telegram</a>
+            <a href="https://wa.me/79000000000" class="underline">WhatsApp</a>
+            <a href="https://www.instagram.com/username" class="underline">Instagram</a>
+            <a href="https://www.linkedin.com/in/username" class="underline">LinkedIn</a>
+          </div>
+
+          <!-- QR (опционально) -->
+          <div class="pt-4">
+            <!-- TODO: замените QR-код -->
+            <img src="assets/img/qr.png" alt="QR-код на сайт" class="w-28 h-28" loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <!-- Форма: Formspree (замените action на ваш endpoint) -->
+        <form action="https://formspree.io/f/your-id" method="POST" class="card p-4 reveal-start">
+          <label class="block text-sm">Ваше имя
+            <input name="name" required class="mt-1 w-full border rounded-xl px-3 py-2 bg-white/70 dark:bg-neutral-900/70">
+          </label>
+          <label class="block text-sm mt-3">Телефон или Email
+            <input name="contact" required class="mt-1 w-full border rounded-xl px-3 py-2 bg-white/70 dark:bg-neutral-900/70">
+          </label>
+          <label class="block text-sm mt-3">Сообщение
+            <textarea name="message" rows="4" class="mt-1 w-full border rounded-xl px-3 py-2 bg-white/70 dark:bg-neutral-900/70"></textarea>
+          </label>
+          <label class="mt-3 inline-flex items-center gap-2 text-xs">
+            <input type="checkbox" required>
+            <span>Согласен с <a href="#policy">политикой конфиденциальности</a></span>
+          </label>
+          <button class="mt-4 btn-primary">Отправить</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-neutral-200 dark:border-neutral-800">
+    <div class="container px-4 py-6 text-sm muted flex flex-col md:flex-row gap-2 md:items-center md:justify-between">
+      <div>© <span id="year">2025</span> ООО «Компания». Все права защищены.</div>
+      <div id="policy" class="text-xs">
+        <span class="kbd">ИНН</span> 0000000000 • <a href="#" class="underline">Политика конфиденциальности</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts: тема, reveal-on-scroll, год -->
+  <script>
+    // Тёмная тема
+    const html = document.documentElement;
+    const key = 'theme';
+    const saved = localStorage.getItem(key);
+    if (saved) html.classList.toggle('dark', saved === 'dark');
+    document.getElementById('theme').onclick = () => {
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem(key, isDark ? 'dark' : 'light');
+    };
+
+    // Reveal on scroll
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) e.target.classList.add('reveal-in') });
+    }, { threshold: .15 });
+    document.querySelectorAll('.reveal-start').forEach(el => io.observe(el));
+
+    // Текущий год
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
